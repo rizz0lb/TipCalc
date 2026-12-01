@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -18,6 +19,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -42,7 +44,7 @@ class MainActivity : ComponentActivity() {
 fun DemoSlider(sliderPosition: Float, onPositionChange: (Float) -> Unit ) {
     Slider(
         modifier = Modifier.padding(10.dp),
-        valueRange = 20f..38f,
+        valueRange = 0f..25f,
         value = sliderPosition,
         onValueChange = { onPositionChange(it) }
     )
@@ -58,7 +60,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
     Column(modifier) {
         Row(modifier) {
             Text(
-                text = "Сумма заказа",
+                text = "Сумма заказа: ",
                 fontSize = 15.sp
             )
 
@@ -68,8 +70,12 @@ fun MainScreen(modifier: Modifier = Modifier) {
         }
         Row(modifier) {
             Text(
-                text = "Количество блюд",
+                text = "Количество блюд: ",
                 fontSize = 15.sp
+            )
+
+            TextField(
+                value = inputCount, onValueChange = { inputCount = it }
             )
         }
         DemoSlider(
@@ -77,7 +83,20 @@ fun MainScreen(modifier: Modifier = Modifier) {
             onPositionChange = handlePositionChange
         )
         Row(modifier) {
+            Text(
+                text = "Скидка: ",
+                fontSize = 15.sp
+            )
 
+            listOf(3, 5, 7, 10).forEach { discount ->
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(end = 4.dp)) {
+                    RadioButton(
+                        selected = null,
+                        onClick = { }
+                    )
+                    Text("$discount%", fontSize = 14.sp)
+                }
+            }
         }
     }
 }
